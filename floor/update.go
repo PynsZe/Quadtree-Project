@@ -45,11 +45,15 @@ func (f *Floor) updateGridFloor(topLeftX, topLeftY int) {
 //
 // la version actuelle recopie fullContent dans content, ce qui n'est pas
 // le comportement attendu dans le rendu du projet
+
 func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 	for y := 0; y < len(f.content); y++ {
 		for x := 0; x < len(f.content[y]); x++ {
-			if y < len(f.fullContent) && x < len(f.fullContent[y]) {
-				f.content[y][x] = f.fullContent[y][x]
+			camX := topLeftX + x
+			camY := topLeftY + y
+			// Sassurer que camX et camY sont dans les limites de fullContent
+			if camX >= 0 && camY >= 0 && camY < len(f.fullContent) && camX < len(f.fullContent[camY]) {
+				f.content[y][x] = f.fullContent[camY][camX]
 			} else {
 				f.content[y][x] = -1
 			}
