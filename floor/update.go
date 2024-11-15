@@ -48,10 +48,8 @@ func (f *Floor) updateGridFloor(topLeftX, topLeftY int) {
 func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 	for y := 0; y < len(f.content); y++ {
 		for x := 0; x < len(f.content[y]); x++ {
-			camX := topLeftX + x
-			camY := topLeftY + y
-			if camX >= 0 && camY < len(f.fullContent) && camY >= 0 && camX < len(f.fullContent[y]) {
-				f.content[y][x] = f.fullContent[camY][camX]
+			if y < len(f.fullContent) && x < len(f.fullContent[y]) {
+				f.content[y][x] = f.fullContent[y][x]
 			} else {
 				f.content[y][x] = -1
 			}
