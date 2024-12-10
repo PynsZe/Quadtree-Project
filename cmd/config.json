@@ -1,12 +1,12 @@
 {
     "DebugMode": false,
-    "NumTileX": 17,
-    "NumTileY": 17,
+    "NumTileX": 5,
+    "NumTileY": 5,
     "TileSize": 16,
     "NumCharacterAnimImages": 4,
     "NumFramePerCharacterAnimImage": 5,
     "NumTileForDebug": 6,
-    "CameraMode": 0,
+    "CameraMode": 1,
     "FloorKind": 1,
     "FloorFile": "../floor-files/beaupasbeau"
 }
