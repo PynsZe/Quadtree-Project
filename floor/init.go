@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"log"
 	"os"
+	"strconv"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
@@ -31,29 +32,28 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 	// Ouverture du fichier
 	var floorFile *os.File
 	var err error
-
 	floorFile, err = os.Open(fileName)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	// Préparation lecture
+	// Préparation de la lecture
 	var scanner *bufio.Scanner
 	scanner = bufio.NewScanner(floorFile)
 
-	//lecture des lignes du fichier
+	// Lecture des lignes du fichier
 	for scanner.Scan() {
-		//creation tableau
-		var tabTemp = make([]int, 0, len(scanner.Text()))
+		var readLine string
+		var tabTemp []int
+		var tileName int
 
-		//charactere par charactere
 		for i := 0; i < len(scanner.Text()); i++ {
-
-			// ajout de la valeur i au tableau temporaire
-			tabTemp = append(tabTemp, int(scanner.Text()[i]-48)) // scanner.text[i] -> charactère i de la ligne lu
-			// -48 car 0 en ascii correspond a "48", 1 à 49, ...
+			readLine = scanner.Text()
+			tileName, _ = strconv.Atoi(string(readLine[i]))
+			tabTemp = append(tabTemp, tileName)
 		}
 		floorContent = append(floorContent, tabTemp)
 	}
+
 	return floorContent
 }
