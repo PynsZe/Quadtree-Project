@@ -6,17 +6,22 @@ package quadtree
 
 func (q Quadtree) GetContent(topLeftX, topLeftY int, contentHolder [][]int) {
 	// TODO
-	content := q.root.content
-	xTop := q.root.topLeftX
-	yTop := q.root.topLeftY
-	width := q.root.width
-	height := q.root.height
-	//regarde si c'est une feuille : si oui remplir le tableau, sinon continuer de parcourir l'arbre
+	q.parcour(topLeftX, topLeftY, contentHolder)
+	q.root = q.root.topLeftNode
+	return
+}
+
+func (q Quadtree) parcour(topLeftX, topLeftY int, contentHolder [][]int) {
 	if q.root.isLeaf {
-		fill_array(content, height, width, xTop, yTop, contentHolder)
+		fill_array(q.root.content, q.root.height, q.root.width, topLeftX, topLeftY, contentHolder)
+		return
+	} else {
+		q.root = q.root.topLeftNode
+		q.GetContent(topLeftX, topLeftY, contentHolder)
+		q.GetContent(topLeftX, topLeftY, contentHolder)
+		q.GetContent(topLeftX, topLeftY, contentHolder)
+		q.GetContent(topLeftX, topLeftY, contentHolder)
 	}
-	q.root = q.root.bottomLeftNode
-	q.GetContent(xTop, yTop, contentHolder)
 }
 
 func fill_array(content, height, width, topLeftX, topLeftY int, contentHolder [][]int) (contHolder [][]int) {
