@@ -11,6 +11,9 @@ func (q Quadtree) GetContent(topLeftX, topLeftY int, contentHolder [][]int) {
 	return
 }
 
+// FAIRE LE TEST AVEC LES BREAKPOINT : 1 ERE VALEUR MARCHE MAIS PAS LES AUTRE
+// PEUT ETRE FAIRE UN RETOUR DANS L4ARBRE CAR AVANCEMENT MAIS PAS LA POSSIBILIT2 DE VOIR LES PRECEDENT ?
+// BOUCLE INFINIE A VOIR
 func (q Quadtree) parcour(topLeftX, topLeftY int, contentHolder [][]int) {
 	if q.root.isLeaf {
 		fill_array(q.root.content, q.root.height, q.root.width, topLeftX, topLeftY, contentHolder)
