@@ -34,8 +34,7 @@ func (q Quadtree) GetContent(topLeftX, topLeftY int, contentHolder [][]int) {
 			isFilled := IsFilled(xForContentHolder, yForContentHolder, contentHolder)
 
 			if exist && !isFilled {
-				found, isReducted, nodeFound := q.root.SearchNode(xNodeToFind, yNodeToFind)
-				fmt.Println(found)
+				_, isReducted, nodeFound := q.root.SearchNode(xNodeToFind, yNodeToFind)
 				if nodeFound.height <= 1 && nodeFound.width <= 1 {
 					FillArrayForOne(nodeFound.content, xNodeToFind, yNodeToFind, topLeftX, topLeftY, contentHolder)
 				} else if !isReducted {
