@@ -1,7 +1,8 @@
 {
     "DebugMode": false,
-    "NumTileX": 5,
-    "NumTileY": 5,
+
+    "NumTileX": 7,
+    "NumTileY": 7,
     "TileSize": 16,
     "NumCharacterAnimImages": 4,
     "NumFramePerCharacterAnimImage": 5,
@@ -10,4 +11,5 @@
     "FloorKind": 1,
     "FloorFile": "../floor-files/beaupasbeau",
     "RandomFloor": true
+
 }
