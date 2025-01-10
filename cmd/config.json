@@ -8,8 +8,11 @@
     "NumFramePerCharacterAnimImage": 5,
     "NumTileForDebug": 6,
     "CameraMode": 1,
-    "FloorKind": 1,
+    "FloorKind": 2,
     "FloorFile": "../floor-files/beaupasbeau",
-    "RandomFloor": true
+    "RandomFloor": true,
+    "FloorHeight":5,
+    "FloorWidth":5
+    
 
 }

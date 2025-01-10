@@ -45,6 +45,8 @@ type Configuration struct {
 	FloorKind                     int
 	FloorFile                     string
 	RandomFloor					  bool
+	FloorHeight					  int
+	FloorWidth					  int
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`

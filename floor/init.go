@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"strconv"
+	"math/rand"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
@@ -21,7 +22,11 @@ func (f *Floor) Init() {
 	case FromFileFloor:
 		f.fullContent = readFloorFromFile(configuration.Global.FloorFile)
 	case QuadTreeFloor:
-		f.quadtreeContent = quadtree.MakeFromArray(readFloorFromFile(configuration.Global.FloorFile))
+		if configuration.Global.RandomFloor {
+			f.quadtreeContent = quadtree.MakeFromArray(generate())
+		} else {
+			f.quadtreeContent = quadtree.MakeFromArray(readFloorFromFile(configuration.Global.FloorFile))
+		}
 	}
 }
 
@@ -56,4 +61,16 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 	}
 
 	return floorContent
+}
+
+
+func generate() (floorContent [][]int) {
+	floorContent = make([][]int, configuration.Global.FloorHeight)
+	for i := 0; i < len(floorContent); i++{
+		floorContent[i] = make([]int, configuration.Global.FloorWidth)
+		for j := 0; j < len(floorContent); j++{
+			floorContent[i][j] = rand.Intn(5)
+		}
+	}
+	return
 }
