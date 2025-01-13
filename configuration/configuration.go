@@ -46,6 +46,7 @@ type Configuration struct {
 	FloorFile                     string
 	RandomFloor                   bool
 	BlockingType                  int
+	SaveMap                       bool
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`
