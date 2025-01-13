@@ -2,6 +2,7 @@ package floor
 
 import (
 	"bufio"
+	"fmt"
 	"log"
 	"math/rand"
 	"os"
@@ -80,5 +81,35 @@ func randomGenerate() (floorContent [][]int) {
 			floorContent[i][j] = rand.Intn(5)
 		}
 	}
+	if configuration.Global.SaveMap {
+		saveRandomMap(floorContent)
+	}
 	return
+}
+
+func saveRandomMap(floorContent [][]int) *os.File {
+	//creation fichier
+	var floorFile *os.File
+	var err error
+	var fileName string = "../floor-files/save"
+	floorFile, err = os.Create(fileName)
+	fmt.Println("créé")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// ajout du contenu de floorcontent vers le fichier SavedMap
+	for i := 0; i < len(floorContent); i++ {
+		for j := 0; j < len(floorContent); j++ {
+			_, err = fmt.Fprint(floorFile, strconv.Itoa(floorContent[i][j]))
+			if err != nil {
+				log.Fatal(err)
+			}
+		}
+		_, err = fmt.Fprint(floorFile, "\n")
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
+	return floorFile
 }
