@@ -7,7 +7,7 @@ func MakeFromArray(floorContent [][]int) (q Quadtree) {
 	// on definit le taille du quadtree
 	q.height = len(floorContent)
 	q.width = len(floorContent[0])
-	// sil len(floorContent) vaut zéro, floorcontent n'existera pas : le programme crash. Il ne faut pas s'inquéter
+	// si len(floorContent) vaut zéro, floorcontent[0] n'existe pas : le programme crash. Il ne faut pas s'inquéter
 
 	// Création d'un noeud racine
 	q.root = makeNode(0, 0, q.width, q.height, floorContent)
