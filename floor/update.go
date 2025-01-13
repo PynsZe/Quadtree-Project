@@ -11,9 +11,9 @@ import (
 //
 // On aurait pu se passer de cette fonction et tout faire dans Draw.
 // Mais cela permet de découpler le calcul de l'affichage.
-func (f *Floor) Update(camXPos, camYPos int) {
-	topLeftX := camXPos - configuration.Global.ScreenCenterTileX
-	topLeftY := camYPos - configuration.Global.ScreenCenterTileY
+func (f *Floor) Update(tileXPos, tileYPos int) {
+	topLeftX := tileXPos - configuration.Global.ScreenCenterTileX
+	topLeftY := tileYPos - configuration.Global.ScreenCenterTileY
 	switch configuration.Global.FloorKind {
 	case GridFloor:
 		f.updateGridFloor(topLeftX, topLeftY)
@@ -43,17 +43,17 @@ func (f *Floor) updateGridFloor(topLeftX, topLeftY int) {
 
 // le sol est récupéré depuis un tableau, qui a été lu dans un fichier
 //
-// la version actuelle recopie fullContent dans content, ce qui n'est pas
-// le comportement attendu dans le rendu du projet
+// on recupère dans content une partie de fullContent en fonction de la taille de content
+// si les coords sont en dehors, on donnne pour valuer -1
 
 func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 	for y := 0; y < len(f.content); y++ {
 		for x := 0; x < len(f.content[y]); x++ {
-			camX := topLeftX + x
-			camY := topLeftY + y
-			// Sassurer que camX et camY sont dans les limites de fullContent
-			if camX >= 0 && camY >= 0 && camY < len(f.fullContent) && camX < len(f.fullContent[camY]) {
-				f.content[y][x] = f.fullContent[camY][camX]
+			tileX := topLeftX + x
+			tileY := topLeftY + y
+			// Sassurer que tileX et tileY sont dans les limites de fullContent
+			if tileX >= 0 && tileY >= 0 && tileY < len(f.fullContent) && tileX < len(f.fullContent[tileY]) {
+				f.content[y][x] = f.fullContent[tileY][tileX]
 			} else {
 				f.content[y][x] = -1
 			}

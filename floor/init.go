@@ -3,9 +3,9 @@ package floor
 import (
 	"bufio"
 	"log"
+	"math/rand"
 	"os"
 	"strconv"
-	"math/rand"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
@@ -23,7 +23,7 @@ func (f *Floor) Init() {
 		f.fullContent = readFloorFromFile(configuration.Global.FloorFile)
 	case QuadTreeFloor:
 		if configuration.Global.RandomFloor {
-			f.quadtreeContent = quadtree.MakeFromArray(generate())
+			f.quadtreeContent = quadtree.MakeFromArray(randomGenerate())
 		} else {
 			f.quadtreeContent = quadtree.MakeFromArray(readFloorFromFile(configuration.Global.FloorFile))
 		}
@@ -51,10 +51,19 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 		var readLine string
 		var tabTemp []int
 		var tileName int
+		var err error
 
+		mapWidth := len(scanner.Text())
+		log.Print(mapWidth)
 		for i := 0; i < len(scanner.Text()); i++ {
+			if len(scanner.Text()) != mapWidth {
+				log.Fatal(err)
+			}
 			readLine = scanner.Text()
-			tileName, _ = strconv.Atoi(string(readLine[i]))
+			tileName, err = strconv.Atoi(string(readLine[i]))
+			if err != nil {
+				log.Fatal(err)
+			}
 			tabTemp = append(tabTemp, tileName)
 		}
 		floorContent = append(floorContent, tabTemp)
@@ -63,12 +72,11 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 	return floorContent
 }
 
-
-func generate() (floorContent [][]int) {
-	floorContent = make([][]int, configuration.Global.FloorHeight)
-	for i := 0; i < len(floorContent); i++{
-		floorContent[i] = make([]int, configuration.Global.FloorWidth)
-		for j := 0; j < len(floorContent); j++{
+func randomGenerate() (floorContent [][]int) {
+	floorContent = make([][]int, configuration.Global.NumTileY)
+	for i := 0; i < len(floorContent); i++ {
+		floorContent[i] = make([]int, configuration.Global.NumTileX)
+		for j := 0; j < len(floorContent); j++ {
 			floorContent[i][j] = rand.Intn(5)
 		}
 	}

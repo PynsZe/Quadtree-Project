@@ -7,6 +7,8 @@ func MakeFromArray(floorContent [][]int) (q Quadtree) {
 	// on definit le taille du quadtree
 	q.height = len(floorContent)
 	q.width = len(floorContent[0])
+	// sil len(floorContent) vaut zéro, floorcontent n'existera pas : le programme crash. Il ne faut pas s'inquéter
+
 	// Création d'un noeud racine
 	q.root = makeNode(0, 0, q.width, q.height, floorContent)
 
@@ -28,9 +30,15 @@ func makeNode(topLeftX, topLeftY, width, height int, t [][]int) *node {
 	n.width = width
 	n.height = height
 
+	if height == 0 || width == 0 {
+		n.content = -1
+		n.isLeaf = true
+		return &n
+	}
 	//si le noeud n'est plus divisible par 2 on retourne le noeud avec le contenu du tableau au mêmes coordonnées
 	// et on le definit comme un noeud feuille
-	if width <= 1 && height <= 1 {
+
+	if width < 2 && height < 2 {
 		n.content = t[topLeftY][topLeftX]
 		n.isLeaf = true
 		return &n
@@ -52,7 +60,7 @@ func makeNode(topLeftX, topLeftY, width, height int, t [][]int) *node {
 
 	if TL.isLeaf && TR.isLeaf && BL.isLeaf && BR.isLeaf {
 		//si tous les enfants ont le meme contenu, on les fusionne et le noeud devient une feuille
-		if BL.width >= 1 && BL.height >= 1 && TR.width >= 1 && TR.height >= 1 && BL.content == BR.content && TR.content == BR.content && TL.content == BR.content {
+		if BL.width > 0 && BL.height > 0 && TR.width > 0 && TR.height > 0 && BL.content == BR.content && TR.content == BR.content && TL.content == BR.content {
 			n.height = TL.height + BL.height
 			n.width = TL.width + TR.width
 			n.content = t[topLeftY][topLeftX]
@@ -60,14 +68,14 @@ func makeNode(topLeftX, topLeftY, width, height int, t [][]int) *node {
 			return &n
 		}
 		//si les deux enfants du bas ont le meme contenu, on les fusionne et le noeud devient une feuille
-		if BL.width >= 1 && BL.height >= 1 && BL.content == BR.content && !(TR.width >= 1 && TR.height >= 1) {
+		if BL.width > 0 && BL.height > 0 && BL.content == BR.content && !(TR.width > 0 && TR.height > 0) {
 			n.width = BL.width + BR.width
 			n.content = BR.content
 			n.isLeaf = true
 			return &n
 		}
 		//si les deux enfants de droit ont le meme contenu, on les fusionne et le noeud devient une feuille
-		if TR.width >= 1 && TR.height >= 1 && TR.content == BR.content && !(BL.width >= 1 && BL.height >= 1) {
+		if TR.width > 0 && TR.height > 0 && TR.content == BR.content && !(BL.width > 0 && BL.height > 0) {
 			n.height = TR.height + BR.height
 			n.content = BR.content
 			n.isLeaf = true

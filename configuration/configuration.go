@@ -44,9 +44,8 @@ type Configuration struct {
 	CameraMode                    int
 	FloorKind                     int
 	FloorFile                     string
-	RandomFloor					  bool
-	FloorHeight					  int
-	FloorWidth					  int
+	RandomFloor                   bool
+	BlockingType                  int
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`
