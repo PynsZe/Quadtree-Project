@@ -1,15 +1,15 @@
 {
     "DebugMode": false,
 
-    "NumTileX": 7,
-    "NumTileY": 7,
+    "NumTileX": 15,
+    "NumTileY": 15,
     "TileSize": 16,
     "NumCharacterAnimImages": 4,
     "NumFramePerCharacterAnimImage": 5,
     "NumTileForDebug": 6,
     "CameraMode": 1,
     "FloorKind": 1,
-    "FloorFile": "../floor-files/beaupasbeau",
+    "FloorFile": "../floor-files/myfloor",
     "RandomFloor": true,
     "BlockingType": 4
 
