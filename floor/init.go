@@ -55,7 +55,6 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 		var err error
 
 		mapWidth := len(scanner.Text())
-		log.Print(mapWidth)
 		for i := 0; i < len(scanner.Text()); i++ {
 			if len(scanner.Text()) != mapWidth {
 				log.Fatal(err)
@@ -63,7 +62,7 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 			readLine = scanner.Text()
 			tileName, err = strconv.Atoi(string(readLine[i]))
 			if err != nil {
-				log.Fatal(err)
+				log.Fatal("entree non valide")
 			}
 			tabTemp = append(tabTemp, tileName)
 		}
@@ -93,7 +92,6 @@ func saveRandomMap(floorContent [][]int) *os.File {
 	var err error
 	var fileName string = "../floor-files/save"
 	floorFile, err = os.Create(fileName)
-	fmt.Println("créé")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -103,7 +101,6 @@ func saveRandomMap(floorContent [][]int) *os.File {
 		for j := 0; j < len(floorContent); j++ {
 			_, err = fmt.Fprint(floorFile, strconv.Itoa(floorContent[i][j]))
 			if err != nil {
-				log.Fatal(err)
 			}
 		}
 		_, err = fmt.Fprint(floorFile, "\n")

@@ -1,6 +1,5 @@
 {
     "DebugMode": false,
-
     "NumTileX": 15,
     "NumTileY": 15,
     "TileSize": 16,
@@ -8,9 +7,9 @@
     "NumFramePerCharacterAnimImage": 5,
     "NumTileForDebug": 6,
     "CameraMode": 1,
-    "FloorKind": 2,
-    "FloorFile": "../floor-files/myfloor",
-    "RandomFloor": true,
+    "FloorKind": 1,
+    "FloorFile": "../floor-files/beaupasbeau",
+    "RandomFloor": false,
     "BlockingType": 4,
     "SaveMap": true
 
