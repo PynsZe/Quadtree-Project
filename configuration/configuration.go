@@ -47,6 +47,8 @@ type Configuration struct {
 	RandomFloor                   bool
 	BlockingType                  int
 	SaveMap                       bool
+	FloorAnimation                bool
+	NumFloorFrameAnimation        int
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`

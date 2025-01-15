@@ -22,6 +22,16 @@ func (f *Floor) Update(tileXPos, tileYPos int) {
 	case QuadTreeFloor:
 		f.updateQuadtreeFloor(topLeftX, topLeftY)
 	}
+	if configuration.Global.FloorAnimation {
+		f.frameCounter++
+		if f.frameCounter > 20 {
+			f.frameCounter = 0
+			f.currentFloorFrame++
+			if f.currentFloorFrame > configuration.Global.NumFloorFrameAnimation {
+				f.currentFloorFrame = 0
+			}
+		}
+	}
 }
 
 // le sol est un quadrillage de tuiles d'herbe et de tuiles de désert

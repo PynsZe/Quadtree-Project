@@ -14,6 +14,8 @@ type Floor struct {
 	content         [][]int
 	fullContent     [][]int
 	quadtreeContent quadtree.Quadtree
+	currentFloorFrame int
+	frameCounter	  int
 }
 
 // types d'affichage du terrain disponibles

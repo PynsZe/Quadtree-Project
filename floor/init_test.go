@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 package floor
 
 import (
@@ -14,6 +13,7 @@ func TestNormal(t *testing.T) {
 			t.Fail()
 		}
 	}
+
 }
 
 /*func TestGoodby(t *testing.T) {
@@ -28,12 +28,3 @@ func TestNormal(t *testing.T) {
 		t.Errorf("%#v, wanted %#v", msg, wantMsg)
 	}
 }*/
-=======
-import (
-	"testing"
-)
-
-func TestreadFloorFromFile(t *testing.T) {
-
-}
->>>>>>> 593adc3c88737b7ef1ba7c11a6cbc8f32421ac8a
