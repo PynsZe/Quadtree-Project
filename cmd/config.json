@@ -9,7 +9,7 @@
     "CameraMode": 1,
     "FloorKind": 1,
     "FloorFile": "../floor-files/beaupasbeau",
-    "RandomFloor": false,
+    "RandomFloor": true,
     "BlockingType": 4,
     "SaveMap": true
 
