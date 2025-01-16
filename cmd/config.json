@@ -2,7 +2,7 @@
     "DebugMode": false,
     "NumTileX": 11,
     "NumTileY": 11,
-    "TileSize": 32,
+    "TileSize": 16,
     "NumCharacterAnimImages": 4,
     "NumFramePerCharacterAnimImage": 5,
     "NumTileForDebug": 6,
@@ -12,7 +12,9 @@
     "RandomFloor": false,
     "BlockingType": 4,
     "SaveMap": true,
-    "FloorAnimation": false,
-    "NumFloorFrameAnimation": 3
+    "FloorAnimation": true,
+    "NumFloorFrameAnimation": 5,
+    "FloorFrameAnimationChangingTime": 0.2,
+    "TeleportationPortal": true
 
 }

@@ -35,20 +35,22 @@ import (
 //   - ScreenCenterTileX, ScreenCenterTileY : les coordonnées de la case
 //     au centre de l'écran, où sera placé la caméra.
 type Configuration struct {
-	DebugMode                     bool
-	NumTileX, NumTileY            int
-	TileSize                      int
-	NumCharacterAnimImages        int
-	NumFramePerCharacterAnimImage int
-	NumTileForDebug               int
-	CameraMode                    int
-	FloorKind                     int
-	FloorFile                     string
-	RandomFloor                   bool
-	BlockingType                  int
-	SaveMap                       bool
-	FloorAnimation                bool
-	NumFloorFrameAnimation        int
+	DebugMode                       bool
+	NumTileX, NumTileY              int
+	TileSize                        int
+	NumCharacterAnimImages          int
+	NumFramePerCharacterAnimImage   int
+	NumTileForDebug                 int
+	CameraMode                      int
+	FloorKind                       int
+	FloorFile                       string
+	RandomFloor                     bool
+	BlockingType                    int
+	SaveMap                         bool
+	FloorAnimation                  bool
+	NumFloorFrameAnimation          int
+	FloorFrameAnimationChangingTime float32
+	TeleportationPortal             bool
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`

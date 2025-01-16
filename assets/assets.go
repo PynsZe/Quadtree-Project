@@ -11,7 +11,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
-//go:embed floor_animation_test.png
+//go:embed tileset.png
 var floorBytes []byte
 
 // FloorImage contient une version compatible avec Ebitengine de l'image
@@ -31,6 +31,14 @@ var characterBytes []byte
 // dans un carré de 16 pixels de côté. Vous pourrez changer cela si vous
 // le voulez.
 var CharacterImage *ebiten.Image
+
+//go:embed portal.png
+var PortalBytes []byte
+
+// Portal.png est le png qui contient les différentes
+// étapes de l'animation du portail de téléportation
+// le portail fait une taille de 16 pixels de côté.
+var PortalImage *ebiten.Image
 
 // Load est la fonction en charge de transformer, à l'exécution du programme,
 // les images du jeu en structures de données compatibles avec Ebitengine.
