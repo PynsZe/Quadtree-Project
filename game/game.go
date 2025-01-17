@@ -4,7 +4,7 @@ import (
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/camera"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/character"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/floor"
-	portal "gitlab.univ-nantes.fr/jezequel-l/quadtree/teleportation-portal"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/teleportation-portal"
 )
 
 // Game est le type permettant de représenter les données du jeu.
