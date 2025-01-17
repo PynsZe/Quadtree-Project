@@ -25,7 +25,6 @@ func (g *Game) Update() error {
 }
 
 
-
 func updateCamera(g *Game) {
 	// Calcul des limites où la caméra peut se déplacer
 	maxX := g.camera.MapSizeX - 1024  // 1024 est la largeur de la caméra (taille de l'écran)
