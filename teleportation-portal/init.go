@@ -1,5 +1,7 @@
 package portal
 
-func (p Portal) Init() {
-	PortalsCouple = []Portal{{0, 0, false}, {0, 0, false}}
+func (p *Portals) Init(charX, charY int) {
+	p.X1 = charX
+	p.Y1 = charY
+	p.Active1 = false
 }

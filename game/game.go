@@ -4,6 +4,7 @@ import (
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/camera"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/character"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/floor"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/particule"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/teleportation-portal"
 )
 
@@ -18,5 +19,6 @@ type Game struct {
 	camera    camera.Camera
 	floor     floor.Floor
 	character character.Character
-	portal    portal.Portal
+	portal    portal.Portals
+	particule particule.Particule
 }

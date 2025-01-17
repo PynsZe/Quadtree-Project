@@ -33,12 +33,20 @@ var characterBytes []byte
 var CharacterImage *ebiten.Image
 
 //go:embed portal.png
-var PortalBytes []byte
+var portalBytes []byte
 
 // Portal.png est le png qui contient les différentes
 // étapes de l'animation du portail de téléportation
 // le portail fait une taille de 16 pixels de côté.
 var PortalImage *ebiten.Image
+
+//go:embed portal.png
+var particuleBytes []byte
+
+// Portal.png est le png qui contient les différentes
+// étapes de l'animation du portail de téléportation
+// le portail fait une taille de 16 pixels de côté.
+var ParticuleImage *ebiten.Image
 
 // Load est la fonction en charge de transformer, à l'exécution du programme,
 // les images du jeu en structures de données compatibles avec Ebitengine.
@@ -55,4 +63,16 @@ func Load() {
 		log.Fatal(err)
 	}
 	CharacterImage = ebiten.NewImageFromImage(decoded)
+
+	decoded, _, err = image.Decode(bytes.NewReader(portalBytes))
+	if err != nil {
+		log.Fatal(err)
+	}
+	PortalImage = ebiten.NewImageFromImage(decoded)
+
+	decoded, _, err = image.Decode(bytes.NewReader(particuleBytes))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ParticuleImage = ebiten.NewImageFromImage(decoded)
 }
