@@ -1,1 +1,26 @@
-5 3 / 1 2 4 6 11 12 / 7 9 10 / 8 13 14 15
+/ Facile    
+
+3   Animation des décors                                                        v
+5   Interdiction de marcher sur l’eau                                           v  
+
+/   moyen
+
+1   Génération aléatoire de terrain                                             v
+2   Enregistrement d’un terrain                                                 v
+4   Téléporteurs                                                                v
+6   Caméra bloquée aux bords du terrain                                         x
+11  La terre est ronde                                                          x
+12  Zoom                                                                        x
+
+/   difficile
+
+7   Caméra plus précise                                                         x
+9   Affichage du terrain amélioré                                               x
+10  Particules                                                                  x
+
+/   très difficile
+
+8   Caméra cinématographique                                                    x
+13  Génération de terrain à la volée au fur et à mesure de l’exploration        x
+14  Optimisation des quadtree                                                   x
+15  Génération de terrains sans blocages                                        x

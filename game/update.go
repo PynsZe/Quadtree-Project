@@ -16,11 +16,11 @@ func (g *Game) Update() error {
 	if inpututil.IsKeyJustPressed(ebiten.KeyD) {
 		configuration.Global.DebugMode = !configuration.Global.DebugMode
 	}
-
 	g.character.Update(g.floor.Blocking(g.character.X, g.character.Y, g.camera.X, g.camera.Y), g.portal.X1, g.portal.Y1, g.portal.X2, g.portal.Y2, g.portal.Active2)
 	g.camera.Update(g.character.X, g.character.Y)
 	g.floor.Update(g.camera.X, g.camera.Y)
 	g.portal.Update(g.character.X, g.character.Y)
+	g.particule.Update(g.character.X, g.character.Y)
 
 	return nil
 }
