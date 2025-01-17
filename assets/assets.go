@@ -33,7 +33,7 @@ var characterBytes []byte
 var CharacterImage *ebiten.Image
 
 //go:embed portal.png
-var PortalBytes []byte
+var portalBytes []byte
 
 // Portal.png est le png qui contient les différentes
 // étapes de l'animation du portail de téléportation
@@ -55,4 +55,10 @@ func Load() {
 		log.Fatal(err)
 	}
 	CharacterImage = ebiten.NewImageFromImage(decoded)
+
+	decoded, _, err = image.Decode(bytes.NewReader(portalBytes))
+	if err != nil {
+		log.Fatal(err)
+	}
+	PortalImage = ebiten.NewImageFromImage(decoded)
 }
