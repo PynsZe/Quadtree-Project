@@ -40,7 +40,7 @@ var portalBytes []byte
 // le portail fait une taille de 16 pixels de côté.
 var PortalImage *ebiten.Image
 
-//go:embed portal.png
+//go:embed particules.png
 var particuleBytes []byte
 
 // Portal.png est le png qui contient les différentes

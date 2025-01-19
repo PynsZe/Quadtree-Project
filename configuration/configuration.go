@@ -51,6 +51,9 @@ type Configuration struct {
 	NumFloorFrameAnimation          int
 	FloorFrameAnimationChangingTime float32
 	TeleportationPortal             bool
+	ParticulesEffect                bool
+	ParticuleSpeed                  int
+	ParticuleDuration               int
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`

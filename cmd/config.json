@@ -9,12 +9,21 @@
     "CameraMode": 1,
     "FloorKind": 1,
     "FloorFile": "../floor-files/terrain2",
+
     "RandomFloor": false,
+
     "BlockingType": 4,
+
     "SaveMap": true,
+
     "FloorAnimation": true,
     "NumFloorFrameAnimation": 5,
     "FloorFrameAnimationChangingTime": 0.2,
-    "TeleportationPortal": true
+
+    "TeleportationPortal": true,
+
+    "ParticulesEffect": true,
+    "ParticuleSpeed": 1,
+    "ParticuleDuration": 1
 
 }

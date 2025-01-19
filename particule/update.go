@@ -8,28 +8,58 @@ import (
 // Update met à jour la position du personnage, son orientation
 // et son étape d'animation (si nécessaire) à chaque pas
 // de temps, c'est-à-dire tous les 1/60 secondes.
-func (c *Particule) Update(charPosX, charPoxY int) {
+func (p *Particule) Update(blocking [4]bool, charPosX, charPosY int) {
 
-	if !c.moving {
-		if ebiten.IsKeyPressed(ebiten.KeyRight) {
+	if configuration.Global.ParticulesEffect && configuration.Global.ParticuleSpeed != 0 && configuration.Global.ParticuleDuration != 0 {
+		if !p.particuleAnimation {
+			if ebiten.IsKeyPressed(ebiten.KeyRight) {
+				p.orientation = orientedLeft
+				if !blocking[1] {
+					p.xInc = -1
+					p.particuleAnimation = true
+					p.XSpawn = charPosX
+					p.YSpawn = charPosY
+				}
+			} else if ebiten.IsKeyPressed(ebiten.KeyLeft) {
+				p.orientation = orientedRight
+				if !blocking[3] {
+					p.xInc = 1
+					p.particuleAnimation = true
+					p.XSpawn = charPosX
+					p.YSpawn = charPosY
+				}
+			} else if ebiten.IsKeyPressed(ebiten.KeyUp) {
+				p.orientation = orientedDown
+				if !blocking[0] {
+					p.yInc = 1
+					p.particuleAnimation = true
+					p.XSpawn = charPosX
+					p.YSpawn = charPosY
+				}
+			} else if ebiten.IsKeyPressed(ebiten.KeyDown) {
+				p.orientation = orientedUp
+				if !blocking[2] {
+					p.yInc = -1
+					p.particuleAnimation = true
+					p.XSpawn = charPosX
+					p.YSpawn = charPosY
+				}
+			}
+		} else {
+			p.AnimationTime++
+			shiftStep := configuration.Global.ParticuleSpeed
+			p.shift += shiftStep
+			if p.AnimationTime >= configuration.Global.ParticuleDuration * configuration.Global.NumCharacterAnimImages * configuration.Global.NumFramePerCharacterAnimImage {
+				p.particuleAnimation = false
+				p.AnimationTime = 0
+				p.shift = 0
 
-		}
-	} else {
-		c.animationFrameCount++
-		if c.animationFrameCount >= configuration.Global.NumFramePerCharacterAnimImage {
-			c.animationFrameCount = 0
-			shiftStep := configuration.Global.TileSize / configuration.Global.NumCharacterAnimImages
-			c.shift += shiftStep
-			c.animationStep = -c.animationStep
-			if c.shift > configuration.Global.TileSize-shiftStep {
-				c.shift = 0
-				c.moving = false
-				c.X += c.xInc
-				c.Y += c.yInc
-				c.xInc = 0
-				c.yInc = 0
+				p.XSpawn += p.xInc
+				p.YSpawn += p.yInc
+				p.xInc = 0
+				p.yInc = 0
+
 			}
 		}
 	}
-
 }

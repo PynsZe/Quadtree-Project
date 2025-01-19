@@ -14,37 +14,45 @@ import (
 // fonction des charactéristiques du personnage (position, orientation,
 // étape d'animation, etc) et de la position de la caméra (le personnage
 // est affiché relativement à la caméra).
-func (c Particule) Draw(screen *ebiten.Image, camX, camY int) {
+func (p Particule) Draw(screen *ebiten.Image, charX, charY int) {
+	if configuration.Global.ParticulesEffect && configuration.Global.ParticuleSpeed != 0 && configuration.Global.ParticuleDuration != 0 {
+		xShift := 0
 
-	xShift := 0
-	yShift := 0
-	switch c.orientation {
-	case orientedDown:
-		yShift = c.shift
-	case orientedUp:
-		yShift = -c.shift
-	case orientedLeft:
-		xShift = -c.shift
-	case orientedRight:
-		xShift = c.shift
+		switch p.orientation {
+		case orientedUp:
+			xShift = 0
+		case orientedDown:
+			xShift = configuration.Global.TileSize
+		case orientedRight:
+			xShift = configuration.Global.TileSize * 2
+		case orientedLeft:
+			xShift = configuration.Global.TileSize * 3
+		}
+		// ajout d'un shift de la position pour l'esthétique
+		yPosShift := -5
+
+		xTileForDisplay := p.XSpawn - charX + configuration.Global.ScreenCenterTileX
+		yTileForDisplay := p.YSpawn - charY + configuration.Global.ScreenCenterTileY
+		xPos := (xTileForDisplay) * configuration.Global.TileSize
+		yPos := (yTileForDisplay) * configuration.Global.TileSize
+
+		op := &ebiten.DrawImageOptions{}
+		// sens des particules
+		switch p.orientation {
+		case orientedDown:
+			op.GeoM.Translate(float64(xPos), float64(yPos+yPosShift+p.shift))
+		case orientedUp:
+			op.GeoM.Translate(float64(xPos), float64(yPos+yPosShift-p.shift))
+		case orientedLeft:
+			op.GeoM.Translate(float64(xPos-p.shift), float64(yPos+yPosShift))
+		case orientedRight:
+			op.GeoM.Translate(float64(xPos+p.shift), float64(yPos+yPosShift))
+		}
+
+		if p.particuleAnimation {
+			screen.DrawImage(assets.ParticuleImage.SubImage(
+				image.Rect(xShift, 0, xShift+configuration.Global.TileSize, configuration.Global.TileSize),
+			).(*ebiten.Image), op)
+		}
 	}
-
-	xTileForDisplay := c.X - camX + configuration.Global.ScreenCenterTileX
-	yTileForDisplay := c.Y - camY + configuration.Global.ScreenCenterTileY
-	xPos := (xTileForDisplay)*configuration.Global.TileSize + xShift
-	yPos := (yTileForDisplay)*configuration.Global.TileSize - configuration.Global.TileSize/2 + 2 + yShift
-
-	op := &ebiten.DrawImageOptions{}
-	op.GeoM.Translate(float64(xPos), float64(yPos))
-
-	shiftX := configuration.Global.TileSize
-	if c.moving {
-		shiftX += c.animationStep * configuration.Global.TileSize
-	}
-	shiftY := c.orientation * configuration.Global.TileSize
-
-	screen.DrawImage(assets.CharacterImage.SubImage(
-		image.Rect(shiftX, shiftY, shiftX+configuration.Global.TileSize, shiftY+configuration.Global.TileSize),
-	).(*ebiten.Image), op)
-
 }
