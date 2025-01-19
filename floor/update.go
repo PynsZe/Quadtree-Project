@@ -22,10 +22,12 @@ func (f *Floor) Update(tileXPos, tileYPos int) {
 	case QuadTreeFloor:
 		f.updateQuadtreeFloor(topLeftX, topLeftY)
 	}
+
+	//animation du sol
 	if configuration.Global.FloorAnimation {
-		f.frameCounter++
-		if f.frameCounter > int(configuration.Global.FloorFrameAnimationChangingTime*60) {
-			f.frameCounter = 0
+		f.tickCounter++
+		if f.tickCounter > int(configuration.Global.FloorFrameAnimationChangingTime*60) {
+			f.tickCounter = 0
 			f.currentFloorFrame++
 			if f.currentFloorFrame > configuration.Global.NumFloorFrameAnimation-1 {
 				f.currentFloorFrame = 0

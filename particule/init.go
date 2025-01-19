@@ -1,8 +1,7 @@
 package particule
 
-// Init met en place un personnage. Pour le moment
-// cela consiste simplement à initialiser une variable
-// responsable de définir l'étape d'animation courante.
+// mise en place des coordonnées des particules
+// à celles du joueur
 func (p *Particule) Init(charPosX, charPosY int) {
 	p.XSpawn = charPosX
 	p.YSpawn = charPosY

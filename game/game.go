@@ -15,10 +15,12 @@ import (
 //   - camera : la représentation de la caméra
 //   - floor : la représentation du terrain
 //   - character : la représentation du personnage
+//   - character : la représentation des portail
+//   - character : la représentation des particules
 type Game struct {
 	camera    camera.Camera
 	floor     floor.Floor
 	character character.Character
-	portal    portal.Portals
+	portal    portal.PortalsCouple
 	particule particule.Particule
 }

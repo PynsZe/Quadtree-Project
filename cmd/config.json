@@ -14,7 +14,7 @@
 
     "BlockingType": 4,
 
-    "SaveMap": true,
+    "SaveMap": false,
 
     "FloorAnimation": true,
     "NumFloorFrameAnimation": 5,

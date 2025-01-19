@@ -10,12 +10,14 @@ import "gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
 //     d'affichage du terrain "fromFileFloor")
 //   - quadTreeContent : totalité du terrain sous forme de quadtree (utilisé
 //     avec le type d'affichage du terrain "quadtreeFloor")
+//	 - currentFloorFrame : le frame courant du terrain
+//	 - tickCounter	: le compteur de frame qui permet de savoir quand changer de frame
 type Floor struct {
-	content         [][]int
-	fullContent     [][]int
-	quadtreeContent quadtree.Quadtree
+	content           [][]int
+	fullContent       [][]int
+	quadtreeContent   quadtree.Quadtree
 	currentFloorFrame int
-	frameCounter	  int
+	tickCounter       int
 }
 
 // types d'affichage du terrain disponibles

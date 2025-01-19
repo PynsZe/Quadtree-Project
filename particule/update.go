@@ -5,13 +5,13 @@ import (
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
 
-// Update met à jour la position du personnage, son orientation
-// et son étape d'animation (si nécessaire) à chaque pas
+// Update met à jour la position des particules à chaque pas
 // de temps, c'est-à-dire tous les 1/60 secondes.
 func (p *Particule) Update(blocking [4]bool, charPosX, charPosY int) {
 
 	if configuration.Global.ParticulesEffect && configuration.Global.ParticuleSpeed != 0 && configuration.Global.ParticuleDuration != 0 {
 		if !p.particuleAnimation {
+			// caractéristiques de particules à leurs apparitions
 			if ebiten.IsKeyPressed(ebiten.KeyRight) {
 				p.orientation = orientedLeft
 				if !blocking[1] {
@@ -46,12 +46,13 @@ func (p *Particule) Update(blocking [4]bool, charPosX, charPosY int) {
 				}
 			}
 		} else {
-			p.AnimationTime++
+			// affichage + deplacement des particules
+			p.AnimationTick++
 			shiftStep := configuration.Global.ParticuleSpeed
 			p.shift += shiftStep
-			if p.AnimationTime >= configuration.Global.ParticuleDuration * configuration.Global.NumCharacterAnimImages * configuration.Global.NumFramePerCharacterAnimImage {
+			if p.AnimationTick >= configuration.Global.ParticuleDuration*configuration.Global.NumCharacterAnimImages*configuration.Global.NumFramePerCharacterAnimImage {
 				p.particuleAnimation = false
-				p.AnimationTime = 0
+				p.AnimationTick = 0
 				p.shift = 0
 
 				p.XSpawn += p.xInc

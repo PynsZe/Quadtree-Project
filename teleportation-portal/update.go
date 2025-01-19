@@ -6,27 +6,25 @@ import (
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
 
-func (p *Portals) Update(posCharX, posCharY int) {
+func (p *PortalsCouple) Update(posCharX, posCharY int) {
 	if configuration.Global.TeleportationPortal {
-		if inpututil.IsKeyJustPressed(ebiten.KeyP) && !p.Active1 {
-			p.X1 = posCharX
-			p.Y1 = posCharY
-			p.Active1 = true
-		} else if inpututil.IsKeyJustPressed(ebiten.KeyP) && p.Active1 && !p.Active2 && !(posCharX == p.X1 && posCharY == p.Y1) {
-			p.X2 = p.X1
-			p.Y2 = p.Y1
-			p.Active2 = true
-			p.X1 = posCharX
-			p.Y1 = posCharY
-			p.Active1 = true
-		} else if inpututil.IsKeyJustPressed(ebiten.KeyP) && p.Active1 && p.Active2 && !(posCharX == p.X1 && posCharY == p.Y1) {
-			p.X2 = p.X1
-			p.Y2 = p.Y1
-			p.Active2 = true
-			p.X1 = posCharX
-			p.Y1 = posCharY
-			p.Active1 = true
+		if inpututil.IsKeyJustPressed(ebiten.KeyP) && !p.Portal1.Active {
+			p.Portal1 = Portal{posCharX, posCharY, true}
 
+		} else if inpututil.IsKeyJustPressed(ebiten.KeyP) && p.Portal1.Active && !(posCharX == p.Portal1.X && posCharY == p.Portal1.Y) {
+			p.Portal2 = Portal{p.Portal1.X, p.Portal1.Y, true}
+			p.Portal1 = Portal{posCharX, posCharY, true}
+
+		}
+		if configuration.Global.FloorAnimation {
+			p.frameCounter++
+			if p.frameCounter > int(configuration.Global.FloorFrameAnimationChangingTime*60) {
+				p.frameCounter = 0
+				p.currentFloorFrame++
+				if p.currentFloorFrame > configuration.Global.NumFloorFrameAnimation-1 {
+					p.currentFloorFrame = 0
+				}
+			}
 		}
 	}
 }

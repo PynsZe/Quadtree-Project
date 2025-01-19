@@ -9,15 +9,16 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
-// Draw permet d'afficher le personnage dans une *ebiten.Image
+// Draw permet d'afficher les particules dans une *ebiten.Image
 // (en pratique, celle qui représente la fenêtre de jeu) en
-// fonction des charactéristiques du personnage (position, orientation,
-// étape d'animation, etc) et de la position de la caméra (le personnage
+// fonction des charactéristiques des particules (position, vitesse,
+// durée) et de la position de la caméra (le personnage
 // est affiché relativement à la caméra).
 func (p Particule) Draw(screen *ebiten.Image, charX, charY int) {
 	if configuration.Global.ParticulesEffect && configuration.Global.ParticuleSpeed != 0 && configuration.Global.ParticuleDuration != 0 {
 		xShift := 0
 
+		//utiliser la bonne image en fonction du sens des particules
 		switch p.orientation {
 		case orientedUp:
 			xShift = 0

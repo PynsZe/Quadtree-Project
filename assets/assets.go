@@ -35,7 +35,7 @@ var CharacterImage *ebiten.Image
 //go:embed portal.png
 var portalBytes []byte
 
-// Portal.png est le png qui contient les différentes
+// portal.png est le png qui contient les différentes
 // étapes de l'animation du portail de téléportation
 // le portail fait une taille de 16 pixels de côté.
 var PortalImage *ebiten.Image
@@ -43,9 +43,9 @@ var PortalImage *ebiten.Image
 //go:embed particules.png
 var particuleBytes []byte
 
-// Portal.png est le png qui contient les différentes
-// étapes de l'animation du portail de téléportation
-// le portail fait une taille de 16 pixels de côté.
+// particule.png est le png qui contient les différentes
+// orientation des particules
+// les particules font une taille de 16 pixels de côté.
 var ParticuleImage *ebiten.Image
 
 // Load est la fonction en charge de transformer, à l'exécution du programme,
