@@ -52,23 +52,28 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 		var readLine string
 		var tabTemp []int
 		var tileName int
-		var err error
 
-		mapWidth := len(scanner.Text())
 		for i := 0; i < len(scanner.Text()); i++ {
-			if len(scanner.Text()) != mapWidth {
-				log.Fatal(err)
-			}
+
 			readLine = scanner.Text()
-			tileName, err = strconv.Atoi(string(readLine[i]))
-			if err != nil {
-				log.Fatal("entree non valide")
-			}
+			tileName = int(readLine[i]) - 48
 			tabTemp = append(tabTemp, tileName)
+			if tileName < 0 || tileName > 4 {
+				floorContent = [][]int{}
+				log.Print("Le fichier contient des characters non autorisés")
+				return
+			}
 		}
 		floorContent = append(floorContent, tabTemp)
-	}
 
+	}
+	for i := 0; i < len(floorContent); i++ {
+		if len(floorContent[0]) != len(floorContent[i]) {
+			log.Print("La matrice n'est pas carrée")
+			floorContent = [][]int{}
+			return
+		}
+	}
 	return floorContent
 }
 
