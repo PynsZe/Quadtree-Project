@@ -50,7 +50,7 @@ func (p *Particule) Update(blocking [4]bool, charPosX, charPosY int) {
 			p.AnimationTick++
 			shiftStep := configuration.Global.ParticuleSpeed
 			p.shift += shiftStep
-			if p.AnimationTick >= configuration.Global.ParticuleDuration*configuration.Global.NumCharacterAnimImages*configuration.Global.NumFramePerCharacterAnimImage {
+			if p.AnimationTick >= int(configuration.Global.ParticuleDuration*configuration.Global.NumCharacterAnimImages*configuration.Global.NumFramePerCharacterAnimImage/2) {
 				p.particuleAnimation = false
 				p.AnimationTick = 0
 				p.shift = 0

@@ -24,6 +24,5 @@ type Particule struct {
 	xInc, yInc         int
 	shift              int
 	particuleAnimation bool
-	Speed              int
 	AnimationTick      int
 }

@@ -7,7 +7,7 @@
     "NumFramePerCharacterAnimImage": 5,
     "NumTileForDebug": 6,
     "CameraMode": 1,
-    "FloorKind": 1,
+    "FloorKind": 2,
     "FloorFile": "../floor-files/terrain2",
 
     "RandomFloor": false,
@@ -24,6 +24,8 @@
 
     "ParticulesEffect": true,
     "ParticuleSpeed": 1,
-    "ParticuleDuration": 1
+    "ParticuleDuration": 2,
+
+    "Zoom": true
 
 }
